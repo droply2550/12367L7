@@ -1,0 +1,20 @@
+from django.shortcuts import render
+from django.http import HttpResponse
+
+
+
+
+
+# Create your views here.
+def index(request):
+    return HttpResponse("<h1>หน้าแรก ของเว็ป 12367</h1>")
+
+def about(request):
+    return HttpResponse("<h1>เกี่ยวกับเรา</h1>")
+
+def form(request):
+    return render(request, 'form.html')
+
+
+def contact(request):
+    return HttpResponse("<h1>ติดต่อ 68074788 พรพิพัฒน์ วงษสุวรรณ์</h1>")

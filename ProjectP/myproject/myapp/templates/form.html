@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บันทึกข้อมูลพนักงาน</title>
+
+    <style>
+        /* CSS ของคุณ ใส่ไว้ตรงนี้เลย ทำงานได้ทันทีไม่ต้องง้อ static folder! */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(-45deg, #b3e5fc, #81d4fa, #4fc3f7, #29b6f6);
+            background-size: 400% 400%;
+            animation: ocean 12s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes ocean {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card {
+            background: white;
+            width: 360px;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e88e5;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            color: #555;
+            font-weight: bold; /* เพิ่มตัวหนานิดนึงให้อ่านง่าย */
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-top: 6px;
+            outline: none;
+            /* สำคัญมาก: ป้องกันไม่ให้ช่องกรอกข้อมูลกว้างทะลุกล่องสีขาว */
+            box-sizing: border-box; 
+        }
+
+        input:focus, select:focus {
+            border-color: #42a5f5;
+        }
+
+        button {
+            margin-top: 25px;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #42a5f5, #26c6da);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        button:hover {
+            opacity: .9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>บันทึกข้อมูลพนักงาน</h2>
+        
+        <form method="POST" action="">
+            {% csrf_token %}
+
+            <label for="emp_name">Name</label>
+            <input type="text" id="emp_name" name="name" placeholder="ชื่อ - นามสกุล" required>
+
+            <label for="emp_email">Email</label>
+            <input type="email" id="emp_email" name="email" placeholder="@อีเมล" required>
+
+            <label for="emp_position">Position</label>
+            <select id="emp_position" name="position" required>
+                <option value="" disabled selected>-- เลือกตำแหน่ง --</option>
+                <option value="ผู้จัดการ">ผู้จัดการ</option>
+                <option value="นักพัฒนา">นักพัฒนา</option>
+                <option value="นักออกแบบ">นักออกแบบ</option>
+            </select>
+
+            <label for="emp_phone">Phone Number</label>
+            <input type="text" id="emp_phone" name="phone" placeholder="เบอร์โทรศัพท์" required>
+
+            <button type="submit">ส่งข้อมูล</button>
+        </form>
+    </div>
+
+</body>
+</html>
